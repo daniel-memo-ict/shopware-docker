@@ -175,6 +175,7 @@ function create_es() {
 
     if [[ "${ELASTICSEARCH_IMAGE}" == *"opensearchproject"* ]]; then
       echo "      OPENSEARCH_INITIAL_ADMIN_PASSWORD: '${OPENSEARCH_INITIAL_ADMIN_PASSWORD}'"
+      echo "      plugins.security.disabled: true"
     fi
 
     echo "  kibana:"
@@ -193,6 +194,7 @@ function create_es() {
     if [[ "${ELASTICSEARCH_IMAGE}" == *"opensearchproject"* ]]; then
       echo "      OPENSEARCH_HOSTS: '[\"http://elastic:9200\"]'"
       echo "      DISABLE_SECURITY_DASHBOARDS_PLUGIN: true"
+      echo "      OPENSEARCH_TLS_INSECURE: true"
     fi
   } >>"${DOCKER_COMPOSE_FILE}"
 }
