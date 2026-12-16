@@ -229,6 +229,16 @@ function setup_node_version() {
 }
 
 function get_node_version() {
+  if [[ -e .nvmrc ]]; then
+    cat .nvmrc
+    return
+  fi
+
+  if [[ -e .node-version ]]; then
+    cat .node-version
+    return
+  fi
+
   ADMIN_PATH=$(platform_component Administration)
   NODE_VERSION=""
 
